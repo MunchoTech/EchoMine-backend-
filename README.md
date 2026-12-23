@@ -41,6 +41,9 @@ must be zero or greater, pressure must be greater than zero, and `timestamp` mus
 date-time format (`yyyy-MM-dd'T'HH:mm:ss`). Invalid or incomplete readings receive HTTP 400.
 Accepted readings receive HTTP 200.
 
+Validation failures receive HTTP 400 with a `message` and a `fieldErrors` object keyed by field
+name, so a client can identify and correct each invalid value.
+
 ## Project status
 
 The API currently has a sensor-reading endpoint and a simple root greeting. Database persistence,
