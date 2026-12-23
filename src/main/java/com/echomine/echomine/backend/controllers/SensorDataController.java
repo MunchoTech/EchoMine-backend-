@@ -1,5 +1,6 @@
 package com.echomine.echomine.backend.controllers;
 import com.echomine.echomine.backend.models.SensorData;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -14,7 +15,7 @@ public class SensorDataController {
      * Example URL: POST http://localhost:8080/api/sensor-data
      */
     @PostMapping
-    public ResponseEntity<String> receiveSensorData(@RequestBody SensorData data) {
+    public ResponseEntity<String> receiveSensorData(@Valid @RequestBody SensorData data) {
         // Log the received data to the console
         System.out.println("Received Sensor Data:");
         System.out.println("Temperature: " + data.getTemperature());

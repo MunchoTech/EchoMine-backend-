@@ -1,5 +1,8 @@
 package com.echomine.echomine.backend.models;
 import java.time.LocalDateTime;
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * This class represents a single sensor data reading.
@@ -8,25 +11,35 @@ import java.time.LocalDateTime;
 public class SensorData {
 
     // 🔸 Temperature in Celsius
-    private double temperature;
+    @NotNull
+    @DecimalMin(value = "-80.0", message = "temperature must be at least -80 °C")
+    @DecimalMax(value = "150.0", message = "temperature must not exceed 150 °C")
+    private Double temperature;
 
     // 🔸 Gas concentration in parts per million (ppm)
-    private double gasLevel;
+    @NotNull
+    @DecimalMin(value = "0.0", message = "gasLevel must be zero or greater")
+    private Double gasLevel;
 
     // 🔸 Vibration intensity (could be in Hz or g-force)
-    private double vibration;
+    @NotNull
+    @DecimalMin(value = "0.0", message = "vibration must be zero or greater")
+    private Double vibration;
 
     // 🔸 Air pressure in Pascals (Pa)
-    private double pressure;
+    @NotNull
+    @DecimalMin(value = "0.0", inclusive = false, message = "pressure must be greater than zero")
+    private Double pressure;
 
     // 🔸 Timestamp of when the reading was taken
+    @NotNull
     private LocalDateTime timestamp;
 
     // 🧱 Empty constructor (needed for Spring to deserialize JSON)
     public SensorData() {}
 
     // 🧱 Full constructor
-    public SensorData(double temperature, double gasLevel, double vibration, double pressure, LocalDateTime timestamp) {
+    public SensorData(Double temperature, Double gasLevel, Double vibration, Double pressure, LocalDateTime timestamp) {
         this.temperature = temperature;
         this.gasLevel = gasLevel;
         this.vibration = vibration;
@@ -35,35 +48,35 @@ public class SensorData {
     }
 
     // ✅ Getters and setters for all fields
-    public double getTemperature() {
+    public Double getTemperature() {
         return temperature;
     }
 
-    public void setTemperature(double temperature) {
+    public void setTemperature(Double temperature) {
         this.temperature = temperature;
     }
 
-    public double getGasLevel() {
+    public Double getGasLevel() {
         return gasLevel;
     }
 
-    public void setGasLevel(double gasLevel) {
+    public void setGasLevel(Double gasLevel) {
         this.gasLevel = gasLevel;
     }
 
-    public double getVibration() {
+    public Double getVibration() {
         return vibration;
     }
 
-    public void setVibration(double vibration) {
+    public void setVibration(Double vibration) {
         this.vibration = vibration;
     }
 
-    public double getPressure() {
+    public Double getPressure() {
         return pressure;
     }
 
-    public void setPressure(double pressure) {
+    public void setPressure(Double pressure) {
         this.pressure = pressure;
     }
 
