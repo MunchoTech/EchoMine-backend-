@@ -82,4 +82,55 @@ class SensorDataControllerTests {
                 .andExpect(jsonPath("$.message").value("Request body is missing or malformed"))
                 .andExpect(jsonPath("$.fieldErrors").isEmpty());
     }
+
+    @Test
+    void acceptsDocumentedBoundaryValues() throws Exception {
+        mockMvc.perform(post("/api/sensor-data")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "sensorId": "MINE-EDGE",
+                                  "temperature": 150,
+                                  "gasLevel": 0,
+                                  "vibration": 0,
+                                  "pressure": 0.01,
+                                  "timestamp": "2026-12-23T10:15:30"
+                                }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.sensorId").value("MINE-EDGE"));
+    }
+
+    @Test
+    void rejectsTemperatureBelowMinimumAndZeroPressure() throws Exception {
+        mockMvc.perform(post("/api/sensor-data")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "sensorId": "MINE-LOW-TEMP",
+                                  "temperature": -80.1,
+                                  "gasLevel": 0,
+                                  "vibration": 0,
+                                  "pressure": 1,
+                                  "timestamp": "2026-12-23T10:15:30"
+                                }
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors.temperature").exists());
+
+        mockMvc.perform(post("/api/sensor-data")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "sensorId": "MINE-ZERO-PRESSURE",
+                                  "temperature": 20,
+                                  "gasLevel": 0,
+                                  "vibration": 0,
+                                  "pressure": 0,
+                                  "timestamp": "2026-12-23T10:15:30"
+                                }
+                                """))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fieldErrors.pressure").exists());
+    }
 }
