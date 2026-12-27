@@ -66,6 +66,14 @@ receives HTTP 400 with the same response shape and an empty `fieldErrors` object
 
 ## Project status
 
-The API stores readings in its configured database and exposes a bounded recent-history endpoint.
-The built-in development database is H2; production database configuration, alerting, and
-authentication are not implemented yet.
+## Dashboard
+
+Open `http://localhost:8080/` after starting the app. The dashboard shows distinct sensor IDs,
+total readings, the latest measurement time, a temperature trend, and a searchable recent-reading
+table. It refreshes from the API every 30 seconds. The interface is served by the same Spring Boot
+application, so no separate frontend server or build step is needed.
+The lightweight API greeting remains available at `GET /api/health`.
+
+Readings are stored in the configured database. The default development setup uses an in-memory H2
+database, so readings clear when the application restarts. Production database configuration,
+alerts, and authentication are not implemented yet.

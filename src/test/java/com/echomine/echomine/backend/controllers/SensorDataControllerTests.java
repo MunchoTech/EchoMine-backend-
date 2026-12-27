@@ -12,6 +12,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.hamcrest.Matchers.containsString;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -170,5 +172,18 @@ class SensorDataControllerTests {
                 .andExpect(jsonPath("$.totalReadings").value(1))
                 .andExpect(jsonPath("$.sensorCount").value(1))
                 .andExpect(jsonPath("$.lastReadingAt").value("2026-12-23T10:15:30"));
+    }
+
+    @Test
+    void servesDashboardMarkupAndStylesFromTheApplication() throws Exception {
+        mockMvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.TEXT_HTML))
+                .andExpect(content().string(containsString("<h1 id=\"page-title\">Overview</h1>")));
+
+        mockMvc.perform(get("/dashboard.css"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.valueOf("text/css")))
+                .andExpect(content().string(containsString("--accent")));
     }
 }
