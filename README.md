@@ -48,8 +48,10 @@ The success body confirms the sensor and timestamp, for example:
 ```json
 {
   "message": "Sensor data received successfully",
+  "readingId": 42,
   "sensorId": "MINE-001",
-  "timestamp": "2026-12-23T10:15:30"
+  "timestamp": "2026-12-23T10:15:30",
+  "receivedAt": "2026-12-27T19:30:00Z"
 }
 ```
 

@@ -1,5 +1,7 @@
 package com.echomine.echomine.backend.controllers;
 import com.echomine.echomine.backend.models.SensorData;
+import com.echomine.echomine.backend.models.SensorReadingEntity;
+import com.echomine.echomine.backend.services.SensorReadingService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,6 +14,11 @@ import org.springframework.web.bind.annotation.*;
 public class SensorDataController {
 
     private static final Logger logger = LoggerFactory.getLogger(SensorDataController.class);
+    private final SensorReadingService sensorReadingService;
+
+    public SensorDataController(SensorReadingService sensorReadingService) {
+        this.sensorReadingService = sensorReadingService;
+    }
 
     /**
      * This endpoint receives sensor data from the frontend or simulator.
@@ -20,14 +27,12 @@ public class SensorDataController {
      */
     @PostMapping
     public ResponseEntity<SensorDataAccepted> receiveSensorData(@Valid @RequestBody SensorData data) {
-        logger.info(
-                "Received sensor reading from {}: temperature={} °C, gasLevel={} ppm, vibration={}, pressure={} Pa, timestamp={}",
-                data.getSensorId(), data.getTemperature(), data.getGasLevel(), data.getVibration(),
-                data.getPressure(), data.getTimestamp());
+        SensorReadingEntity saved = sensorReadingService.accept(data);
+        logger.info("Stored sensor reading {} from {}", saved.getId(), saved.getSensorId());
 
-        // Return success response
         SensorDataAccepted response = new SensorDataAccepted(
-                "Sensor data received successfully", data.getSensorId(), data.getTimestamp());
+                "Sensor data received successfully", saved.getId(), saved.getSensorId(),
+                saved.getTimestamp(), saved.getReceivedAt());
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 }

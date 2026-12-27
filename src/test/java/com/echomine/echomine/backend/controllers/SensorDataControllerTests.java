@@ -34,6 +34,7 @@ class SensorDataControllerTests {
                                 """))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.message").value("Sensor data received successfully"))
+                .andExpect(jsonPath("$.readingId").isNumber())
                 .andExpect(jsonPath("$.sensorId").value("MINE-001"))
                 .andExpect(jsonPath("$.timestamp").value("2026-12-23T10:15:30"));
     }
