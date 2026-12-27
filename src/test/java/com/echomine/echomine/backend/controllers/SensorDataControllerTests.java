@@ -8,6 +8,7 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -133,5 +134,13 @@ class SensorDataControllerTests {
                                 """))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.fieldErrors.pressure").exists());
+    }
+
+    @Test
+    void rejectsOutOfRangeHistoryLimitsWithFieldDetails() throws Exception {
+        mockMvc.perform(get("/api/sensor-data").param("limit", "0"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Request parameters are invalid"))
+                .andExpect(jsonPath("$.fieldErrors.limit").value("limit must be between 1 and 100"));
     }
 }
