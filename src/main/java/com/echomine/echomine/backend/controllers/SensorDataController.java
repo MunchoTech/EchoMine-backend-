@@ -1,5 +1,6 @@
 package com.echomine.echomine.backend.controllers;
 import com.echomine.echomine.backend.models.SensorData;
+import com.echomine.echomine.backend.models.SensorDashboardSummary;
 import com.echomine.echomine.backend.models.SensorReadingEntity;
 import com.echomine.echomine.backend.services.SensorReadingService;
 import jakarta.validation.Valid;
@@ -44,5 +45,10 @@ public class SensorDataController {
                 .map(SensorReadingView::from)
                 .toList();
         return ResponseEntity.ok(readings);
+    }
+
+    @GetMapping("/summary")
+    public ResponseEntity<SensorDashboardSummary> dashboardSummary() {
+        return ResponseEntity.ok(sensorReadingService.summary());
     }
 }

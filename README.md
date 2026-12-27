@@ -45,6 +45,8 @@ Accepted readings receive HTTP 200.
 
 Fetch recent readings for a dashboard with `GET /api/sensor-data?limit=50`. The limit is optional,
 defaults to 50, and accepts values from 1 to 100. Results are newest first.
+`GET /api/sensor-data/summary` returns total readings, distinct sensor count, and the latest
+measurement timestamp for dashboard overview cards.
 
 The success body confirms the sensor and timestamp, for example:
 
