@@ -8,7 +8,6 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -34,7 +33,9 @@ class SensorDataControllerTests {
                                 }
                                 """))
                 .andExpect(status().isOk())
-                .andExpect(content().string("Sensor data received successfully"));
+                .andExpect(jsonPath("$.message").value("Sensor data received successfully"))
+                .andExpect(jsonPath("$.sensorId").value("MINE-001"))
+                .andExpect(jsonPath("$.timestamp").value("2026-12-23T10:15:30"));
     }
 
     @Test

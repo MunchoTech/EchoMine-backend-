@@ -43,6 +43,16 @@ must be zero or greater, pressure must be greater than zero, and `timestamp` mus
 date-time format (`yyyy-MM-dd'T'HH:mm:ss`). Invalid or incomplete readings receive HTTP 400.
 Accepted readings receive HTTP 200.
 
+The success body confirms the sensor and timestamp, for example:
+
+```json
+{
+  "message": "Sensor data received successfully",
+  "sensorId": "MINE-001",
+  "timestamp": "2026-12-23T10:15:30"
+}
+```
+
 Validation failures receive HTTP 400 with a `message` and a `fieldErrors` object keyed by field
 name, so a client can identify and correct each invalid value.
 

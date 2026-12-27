@@ -19,13 +19,15 @@ public class SensorDataController {
      * Example URL: POST http://localhost:8080/api/sensor-data
      */
     @PostMapping
-    public ResponseEntity<String> receiveSensorData(@Valid @RequestBody SensorData data) {
+    public ResponseEntity<SensorDataAccepted> receiveSensorData(@Valid @RequestBody SensorData data) {
         logger.info(
                 "Received sensor reading from {}: temperature={} °C, gasLevel={} ppm, vibration={}, pressure={} Pa, timestamp={}",
                 data.getSensorId(), data.getTemperature(), data.getGasLevel(), data.getVibration(),
                 data.getPressure(), data.getTimestamp());
 
         // Return success response
-        return new ResponseEntity<>("Sensor data received successfully", HttpStatus.OK);
+        SensorDataAccepted response = new SensorDataAccepted(
+                "Sensor data received successfully", data.getSensorId(), data.getTimestamp());
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 }
