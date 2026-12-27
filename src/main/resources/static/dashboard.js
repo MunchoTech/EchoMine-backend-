@@ -178,7 +178,20 @@ async function refreshReadings() {
     }
 }
 
-refreshButton.addEventListener('click', refreshSummary);
 sensorFilter.addEventListener('input', applyReadingFilter);
-refreshSummary();
-refreshReadings();
+
+let dashboardRefreshInProgress = false;
+
+async function refreshDashboard() {
+    if (dashboardRefreshInProgress) return;
+    dashboardRefreshInProgress = true;
+    try {
+        await Promise.all([refreshSummary(), refreshReadings()]);
+    } finally {
+        dashboardRefreshInProgress = false;
+    }
+}
+
+refreshButton.addEventListener('click', refreshDashboard);
+refreshDashboard();
+window.setInterval(refreshDashboard, 30_000);
