@@ -134,6 +134,18 @@ tbody tr:hover { background: #1a2528; }
 .table-state[hidden] { display: none; }
 .page-footer { display: flex; justify-content: space-between; padding: 17px 2px; color: var(--ink-dim); font-size: 10px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+.trend-panel { margin-bottom: 18px; }
+.trend-heading { min-height: 66px; }
+.chart-unit { color: var(--ink-dim); font-size: 10px; }
+.chart-wrap { position: relative; min-height: 215px; padding: 12px 19px 16px; }
+.temperature-chart { display: block; width: 100%; height: auto; min-height: 185px; overflow: visible; }
+.temperature-chart[hidden] { display: none; }
+.chart-grid-line { stroke: #2b383b; stroke-dasharray: 3 6; stroke-width: 1; }
+.chart-axis-label { fill: #7f908a; font: 10px var(--font-body); }
+.chart-line { fill: none; stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; stroke-width: 3; }
+.chart-point { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+.chart-state { display: grid; min-height: 180px; place-items: center; color: var(--ink-dim); font-size: 12px; text-align: center; }
+.chart-state[hidden] { display: none; }
 
 @media (max-width: 1120px) {
     .sidebar { width: 214px; }

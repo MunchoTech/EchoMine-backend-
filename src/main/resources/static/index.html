@@ -66,6 +66,20 @@
                 </article>
             </section>
 
+            <section class="panel trend-panel" aria-labelledby="trend-title">
+                <div class="panel-heading trend-heading">
+                    <div><div class="panel-kicker">RECENT CONDITIONS</div><h2 id="trend-title">Temperature trend</h2></div>
+                    <span class="chart-unit">°C · latest readings</span>
+                </div>
+                <div class="chart-wrap">
+                    <svg id="temperature-chart" class="temperature-chart" viewBox="0 0 800 220" role="img" aria-labelledby="chart-title chart-description" hidden>
+                        <title id="chart-title">Temperature across recent sensor readings</title>
+                        <desc id="chart-description">Waiting for sensor readings.</desc>
+                    </svg>
+                    <div class="chart-state" id="chart-state" role="status">Waiting for temperature readings…</div>
+                </div>
+            </section>
+
             <section class="panel readings-panel" id="readings" aria-labelledby="readings-title">
                 <div class="panel-heading">
                     <div><div class="panel-kicker">LIVE FEED</div><h2 id="readings-title">Recent readings</h2></div>

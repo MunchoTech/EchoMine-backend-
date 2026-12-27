@@ -8,6 +8,9 @@ const readingRows = document.querySelector('#reading-rows');
 const tableState = document.querySelector('#table-state');
 const resultsCount = document.querySelector('#results-count');
 const sensorFilter = document.querySelector('#sensor-filter');
+const temperatureChart = document.querySelector('#temperature-chart');
+const chartDescription = document.querySelector('#chart-description');
+const chartState = document.querySelector('#chart-state');
 let allReadings = [];
 
 const dateTimeFormat = new Intl.DateTimeFormat(undefined, {
@@ -66,7 +69,71 @@ function addCell(row, text, className = '') {
 
 function renderReadings(readings) {
     allReadings = readings;
+    renderTemperatureChart(readings);
     applyReadingFilter();
+}
+
+function renderTemperatureChart(readings) {
+    const points = readings
+        .filter((reading) => Number.isFinite(Number(reading.temperature)) && reading.timestamp)
+        .slice()
+        .sort((left, right) => new Date(left.timestamp) - new Date(right.timestamp));
+
+    temperatureChart.querySelectorAll('.chart-generated').forEach((node) => node.remove());
+    if (points.length === 0) {
+        temperatureChart.hidden = true;
+        chartState.textContent = 'Temperature trends will appear when sensors send readings.';
+        chartState.hidden = false;
+        chartDescription.textContent = 'No temperature readings are available.';
+        return;
+    }
+
+    temperatureChart.hidden = false;
+    chartState.hidden = true;
+    const height = 220;
+    const left = 48;
+    const right = 780;
+    const top = 18;
+    const bottom = 178;
+    const values = points.map((point) => Number(point.temperature));
+    const rawMin = Math.min(...values);
+    const rawMax = Math.max(...values);
+    const padding = Math.max((rawMax - rawMin) * 0.16, 1);
+    const min = rawMin - padding;
+    const max = rawMax + padding;
+    const x = (index) => points.length === 1 ? (left + right) / 2 : left + (index / (points.length - 1)) * (right - left);
+    const y = (value) => bottom - ((value - min) / (max - min)) * (bottom - top);
+    const svgNamespace = 'http://www.w3.org/2000/svg';
+    const makeSvg = (name, attributes = {}) => {
+        const node = document.createElementNS(svgNamespace, name);
+        Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
+        node.classList.add('chart-generated');
+        return node;
+    };
+
+    for (let step = 0; step < 3; step += 1) {
+        const value = max - (step / 2) * (max - min);
+        const yPosition = y(value);
+        temperatureChart.append(makeSvg('line', { x1: left, y1: yPosition, x2: right, y2: yPosition, class: 'chart-grid-line' }));
+        const label = makeSvg('text', { x: left - 10, y: yPosition + 3, 'text-anchor': 'end', class: 'chart-axis-label' });
+        label.textContent = value.toFixed(1);
+        temperatureChart.append(label);
+    }
+
+    const path = points.map((point, index) => `${index === 0 ? 'M' : 'L'} ${x(index)} ${y(Number(point.temperature))}`).join(' ');
+    temperatureChart.append(makeSvg('path', { d: path, class: 'chart-line' }));
+    points.forEach((point, index) => {
+        temperatureChart.append(makeSvg('circle', {
+            cx: x(index), cy: y(Number(point.temperature)), r: 3.5,
+            class: 'chart-point',
+        }));
+    });
+    const firstLabel = makeSvg('text', { x: left, y: height - 8, class: 'chart-axis-label' });
+    firstLabel.textContent = dateTimeFormat.format(new Date(points[0].timestamp));
+    const lastLabel = makeSvg('text', { x: right, y: height - 8, 'text-anchor': 'end', class: 'chart-axis-label' });
+    lastLabel.textContent = dateTimeFormat.format(new Date(points.at(-1).timestamp));
+    temperatureChart.append(firstLabel, lastLabel);
+    chartDescription.textContent = `Temperature ranges from ${rawMin.toFixed(1)} to ${rawMax.toFixed(1)} degrees Celsius across ${points.length} recent readings.`;
 }
 
 function applyReadingFilter() {
