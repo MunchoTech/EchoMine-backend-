@@ -3,6 +3,7 @@ import com.echomine.echomine.backend.models.SensorData;
 import com.echomine.echomine.backend.models.SensorReadingEntity;
 import com.echomine.echomine.backend.services.SensorReadingService;
 import jakarta.validation.Valid;
+import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -34,5 +35,14 @@ public class SensorDataController {
                 "Sensor data received successfully", saved.getId(), saved.getSensorId(),
                 saved.getTimestamp(), saved.getReceivedAt());
         return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<SensorReadingView>> latestReadings(
+            @RequestParam(defaultValue = "50") int limit) {
+        List<SensorReadingView> readings = sensorReadingService.latestReadings(limit).stream()
+                .map(SensorReadingView::from)
+                .toList();
+        return ResponseEntity.ok(readings);
     }
 }
