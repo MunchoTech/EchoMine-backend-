@@ -1,57 +1,63 @@
 # EchoMine Backend
 
-EchoMine is a backend system designed to support smart mining solutions in Zambia and beyond. It processes sensor data from mining sites in real-time using a RESTful Spring Boot API architecture.
+EchoMine is a Spring Boot REST API for receiving environmental readings from a mine sensor or a
+simulator. The current endpoint validates readings and logs accepted values; it does not persist
+them yet.
 
-## Features
-- Accepts sensor data via HTTP POST requests in JSON format.
-- Converts incoming JSON data into Java objects.
-- Designed to be extended with real-time monitoring dashboards.
-- Modular backend ready for integration with MySQL or other databases.
-- Prepares for future features like alerts, reports, and analytics.
+## Requirements
 
-## 🚀 Technologies Used
-- Java 17+
-- Spring Boot (REST API)
-- JSON (data exchange format)
-- IntelliJ IDEA (IDE)
-- Git & GitHub (version control)
+- JDK 21
 
-##  API Endpoint
+## Run locally
 
-- `POST /api/sensor-data` — Receives and logs mining sensor data.
+```bash
+./mvnw spring-boot:run
+```
 
-### Sample JSON Payload:
+The API starts on `http://localhost:8080`. Run the automated tests with:
+
+```bash
+./mvnw test
+```
+
+## Submit a sensor reading
+
+Send a JSON object to `POST /api/sensor-data`:
+
+```bash
+curl -i http://localhost:8080/api/sensor-data \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "temperature": 45.6,
+    "sensorId": "MINE-001",
+    "gasLevel": 78.9,
+    "vibration": 2.3,
+    "pressure": 101325,
+    "timestamp": "2026-12-23T10:15:30"
+  }'
+```
+
+All six fields are required. `sensorId` must be non-blank and no longer than 64 characters.
+Temperature must be between -80 and 150 °C, gas level and vibration
+must be zero or greater, pressure must be greater than zero, and `timestamp` must use the ISO local
+date-time format (`yyyy-MM-dd'T'HH:mm:ss`). Invalid or incomplete readings receive HTTP 400.
+Accepted readings receive HTTP 200.
+
+The success body confirms the sensor and timestamp, for example:
+
 ```json
 {
+  "message": "Sensor data received successfully",
   "sensorId": "MINE-001",
-  "temperature": 45.6,
-  "humidity": 78.9,
-  "vibrationLevel": 2.3
+  "timestamp": "2026-12-23T10:15:30"
 }
+```
 
-How to Run Locally
-	1.	Clone the repository:
-git clone https://github.com/MunchoTech/echomine.git
-2.	Open the project in IntelliJ IDEA.
-	3.	Make sure you have Java 17+ installed.
-	4.	Run the main() method in:
-src/main/java/com/ecomine/echomine.backends/EchoMineApplication.java
-Use Postman to send a POST request to:
-http://localhost:8080/api/sensor-data
-with the sample JSON payload shown above.
+Validation failures receive HTTP 400 with a `message` and a `fieldErrors` object keyed by field
+name, so a client can identify and correct each invalid value. Missing or malformed JSON also
+receives HTTP 400 with the same response shape and an empty `fieldErrors` object.
 
-Project Structure
-EchoMine/
-├── controller/         → Handles incoming API requests
-├── model/              → Contains SensorData class (data model)
-├── EchoMineApplication.java → Main Spring Boot runner
-Next Steps
-	•	Connect to MySQL for persistent sensor data storage.
-	•	Add validation to check for incorrect sensor data.
-	•	Build a front-end dashboard to visualize data.
-	•	Set up alert system for critical readings (e.g., high temperature or vibration).
-	•	Deploy to a live server or cloud platform.
+## Project status
 
- About the Project
-
-This project is part of the EchoMine smart mining innovation built by Robert Musomela to support safe, data-driven, and efficient mining operations using modern software engineering techniques.
+The API currently has a sensor-reading endpoint and a simple root greeting. Database persistence,
+sensor identity, alerting, and authentication are not implemented yet.
