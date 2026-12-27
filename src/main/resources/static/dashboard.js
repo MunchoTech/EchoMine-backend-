@@ -7,6 +7,8 @@ const refreshButton = document.querySelector('#refresh-button');
 const readingRows = document.querySelector('#reading-rows');
 const tableState = document.querySelector('#table-state');
 const resultsCount = document.querySelector('#results-count');
+const sensorFilter = document.querySelector('#sensor-filter');
+let allReadings = [];
 
 const dateTimeFormat = new Intl.DateTimeFormat(undefined, {
     dateStyle: 'medium',
@@ -63,10 +65,22 @@ function addCell(row, text, className = '') {
 }
 
 function renderReadings(readings) {
+    allReadings = readings;
+    applyReadingFilter();
+}
+
+function applyReadingFilter() {
+    const query = sensorFilter.value.trim().toLocaleLowerCase();
+    const readings = allReadings.filter((reading) =>
+        (reading.sensorId || '').toLocaleLowerCase().includes(query));
     readingRows.replaceChildren();
-    resultsCount.textContent = `${readings.length} ${readings.length === 1 ? 'reading' : 'readings'}`;
+    resultsCount.textContent = query
+        ? `${readings.length} of ${allReadings.length} readings`
+        : `${readings.length} ${readings.length === 1 ? 'reading' : 'readings'}`;
     if (readings.length === 0) {
-        tableState.textContent = 'No sensor readings have arrived yet.';
+        tableState.textContent = allReadings.length === 0
+            ? 'No sensor readings have arrived yet.'
+            : `No sensors match “${sensorFilter.value.trim()}”.`;
         tableState.hidden = false;
         return;
     }
@@ -88,6 +102,7 @@ async function refreshReadings() {
     try {
         renderReadings(await getJson('/api/sensor-data?limit=50'));
     } catch (error) {
+        allReadings = [];
         readingRows.replaceChildren();
         resultsCount.textContent = 'Feed unavailable';
         tableState.textContent = 'Could not load readings. Check the API connection and try again.';
@@ -97,5 +112,6 @@ async function refreshReadings() {
 }
 
 refreshButton.addEventListener('click', refreshSummary);
+sensorFilter.addEventListener('input', applyReadingFilter);
 refreshSummary();
 refreshReadings();
