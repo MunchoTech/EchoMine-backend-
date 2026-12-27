@@ -72,4 +72,14 @@ class SensorDataControllerTests {
                                 """))
                 .andExpect(status().isBadRequest());
     }
+
+    @Test
+    void returnsAConsistentErrorWhenJsonCannotBeRead() throws Exception {
+        mockMvc.perform(post("/api/sensor-data")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{not-json"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.message").value("Request body is missing or malformed"))
+                .andExpect(jsonPath("$.fieldErrors").isEmpty());
+    }
 }

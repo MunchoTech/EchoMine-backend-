@@ -54,7 +54,8 @@ The success body confirms the sensor and timestamp, for example:
 ```
 
 Validation failures receive HTTP 400 with a `message` and a `fieldErrors` object keyed by field
-name, so a client can identify and correct each invalid value.
+name, so a client can identify and correct each invalid value. Missing or malformed JSON also
+receives HTTP 400 with the same response shape and an empty `fieldErrors` object.
 
 ## Project status
 
