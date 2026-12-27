@@ -27,4 +27,11 @@ public class ApiExceptionHandler {
         ApiValidationError response = new ApiValidationError("Request body is missing or malformed", Map.of());
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ApiValidationError> handleInvalidQuery(IllegalArgumentException exception) {
+        ApiValidationError response = new ApiValidationError(
+                "Request parameters are invalid", Map.of("limit", exception.getMessage()));
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+    }
 }

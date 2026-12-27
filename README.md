@@ -43,13 +43,20 @@ must be zero or greater, pressure must be greater than zero, and `timestamp` mus
 date-time format (`yyyy-MM-dd'T'HH:mm:ss`). Invalid or incomplete readings receive HTTP 400.
 Accepted readings receive HTTP 200.
 
+Fetch recent readings for a dashboard with `GET /api/sensor-data?limit=50`. The limit is optional,
+defaults to 50, and accepts values from 1 to 100. Results are newest first.
+`GET /api/sensor-data/summary` returns total readings, distinct sensor count, and the latest
+measurement timestamp for dashboard overview cards.
+
 The success body confirms the sensor and timestamp, for example:
 
 ```json
 {
   "message": "Sensor data received successfully",
+  "readingId": 42,
   "sensorId": "MINE-001",
-  "timestamp": "2026-12-23T10:15:30"
+  "timestamp": "2026-12-23T10:15:30",
+  "receivedAt": "2026-12-27T19:30:00Z"
 }
 ```
 
@@ -59,5 +66,14 @@ receives HTTP 400 with the same response shape and an empty `fieldErrors` object
 
 ## Project status
 
-The API currently has a sensor-reading endpoint and a simple root greeting. Database persistence,
-sensor identity, alerting, and authentication are not implemented yet.
+## Dashboard
+
+Open `http://localhost:8080/` after starting the app. The dashboard shows distinct sensor IDs,
+total readings, the latest measurement time, a temperature trend, and a searchable recent-reading
+table. It refreshes from the API every 30 seconds. The interface is served by the same Spring Boot
+application, so no separate frontend server or build step is needed.
+The lightweight API greeting remains available at `GET /api/health`.
+
+Readings are stored in the configured database. The default development setup uses an in-memory H2
+database, so readings clear when the application restarts. Production database configuration,
+alerts, and authentication are not implemented yet.

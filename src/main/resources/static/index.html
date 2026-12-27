@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1417">
+    <meta name="description" content="EchoMine environmental sensor monitoring dashboard">
+    <title>EchoMine · Mine monitoring</title>
+    <link rel="stylesheet" href="/dashboard.css">
+    <script src="/dashboard.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" aria-label="Primary navigation">
+        <a class="brand" href="/" aria-label="EchoMine home">
+            <span class="brand-mark" aria-hidden="true">E</span>
+            <span class="brand-copy"><strong>echomine</strong><small>FIELD OPERATIONS</small></span>
+        </a>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="main-nav">
+            <a class="nav-link is-active" href="#overview" aria-current="page"><span aria-hidden="true">◫</span> Overview</a>
+            <a class="nav-link" href="#readings"><span aria-hidden="true">▤</span> Sensor readings</a>
+        </nav>
+        <div class="sidebar-foot">
+            <span class="connection-dot" aria-hidden="true"></span>
+            <span><strong>Local station</strong><small>EchoMine API</small></span>
+            <span class="sidebar-chevron" aria-hidden="true">⌄</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div class="breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><strong>Overview</strong></div>
+            <div class="topbar-actions">
+                <span class="live-status" id="connection-status" role="status"><span class="status-dot"></span> Connecting</span>
+                <button class="icon-button" id="refresh-button" type="button" aria-label="Refresh dashboard" title="Refresh dashboard">↻</button>
+                <span class="avatar" aria-label="Mine operations">MO</span>
+            </div>
+        </header>
+
+        <div class="page-content">
+            <section class="page-heading" id="overview" aria-labelledby="page-title">
+                <div>
+                    <div class="eyebrow"><span class="eyebrow-mark" aria-hidden="true">✳</span> MINE OPERATIONS</div>
+                    <h1 id="page-title">Overview</h1>
+                    <p>A clear view of conditions across your site.</p>
+                </div>
+                <div class="heading-meta"><span class="meta-label">LAST SYNC</span><strong id="last-sync">—</strong></div>
+            </section>
+
+            <section class="summary-grid" aria-label="Site summary">
+                <article class="summary-card">
+                    <div class="card-topline"><span class="card-label">Connected sensors</span><span class="metric-icon metric-icon-green" aria-hidden="true">⌁</span></div>
+                    <div class="metric-value" id="sensor-count">—</div>
+                    <div class="metric-note"><span class="metric-accent">REPORTING</span> registered sensor IDs</div>
+                </article>
+                <article class="summary-card">
+                    <div class="card-topline"><span class="card-label">Readings received</span><span class="metric-icon metric-icon-blue" aria-hidden="true">↗</span></div>
+                    <div class="metric-value" id="reading-count">—</div>
+                    <div class="metric-note">All recorded measurements</div>
+                </article>
+                <article class="summary-card summary-card-wide">
+                    <div class="card-topline"><span class="card-label">Most recent measurement</span><span class="metric-icon metric-icon-amber" aria-hidden="true">◷</span></div>
+                    <div class="metric-value metric-value-date" id="latest-reading">Waiting for readings</div>
+                    <div class="metric-note">Timestamp reported by the latest sensor</div>
+                </article>
+            </section>
+
+            <section class="panel trend-panel" aria-labelledby="trend-title">
+                <div class="panel-heading trend-heading">
+                    <div><div class="panel-kicker">RECENT CONDITIONS</div><h2 id="trend-title">Temperature trend</h2></div>
+                    <span class="chart-unit">°C · latest readings</span>
+                </div>
+                <div class="chart-wrap">
+                    <svg id="temperature-chart" class="temperature-chart" viewBox="0 0 800 220" role="img" aria-labelledby="chart-title chart-description" hidden>
+                        <title id="chart-title">Temperature across recent sensor readings</title>
+                        <desc id="chart-description">Waiting for sensor readings.</desc>
+                    </svg>
+                    <div class="chart-state" id="chart-state" role="status">Waiting for temperature readings…</div>
+                </div>
+            </section>
+
+            <section class="panel readings-panel" id="readings" aria-labelledby="readings-title">
+                <div class="panel-heading">
+                    <div><div class="panel-kicker">LIVE FEED</div><h2 id="readings-title">Recent readings</h2></div>
+                    <div class="panel-tools">
+                        <label class="search-box"><span aria-hidden="true">⌕</span><span class="visually-hidden">Filter by sensor ID</span><input id="sensor-filter" type="search" placeholder="Filter sensors…" autocomplete="off"></label>
+                        <span class="results-count" id="results-count" aria-live="polite">0 readings</span>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th scope="col">SENSOR</th><th scope="col">TEMPERATURE</th><th scope="col">GAS LEVEL</th><th scope="col">VIBRATION</th><th scope="col">PRESSURE</th><th scope="col">MEASURED</th></tr></thead>
+                        <tbody id="reading-rows"></tbody>
+                    </table>
+                    <div class="table-state" id="table-state" role="status">Connecting to the sensor feed…</div>
+                </div>
+            </section>
+            <footer class="page-footer"><span>EchoMine monitoring</span><span>Sensor data is refreshed automatically</span></footer>
+        </div>
+    </main>
+</div>
+</body>
+</html>
