@@ -18,6 +18,7 @@ public class SensorDataController {
     public ResponseEntity<String> receiveSensorData(@Valid @RequestBody SensorData data) {
         // Log the received data to the console
         System.out.println("Received Sensor Data:");
+        System.out.println("Sensor ID: " + data.getSensorId());
         System.out.println("Temperature: " + data.getTemperature());
         System.out.println("Gas Level: " + data.getGasLevel());
         System.out.println("Vibration: " + data.getVibration());

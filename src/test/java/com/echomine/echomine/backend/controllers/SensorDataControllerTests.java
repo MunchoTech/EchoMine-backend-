@@ -25,6 +25,7 @@ class SensorDataControllerTests {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
+                                  "sensorId": "MINE-001",
                                   "temperature": 45.6,
                                   "gasLevel": 78.9,
                                   "vibration": 2.3,
@@ -42,6 +43,7 @@ class SensorDataControllerTests {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
+                                  "sensorId": "MINE-001",
                                   "temperature": 151,
                                   "gasLevel": 78.9,
                                   "vibration": 2.3,
@@ -60,6 +62,7 @@ class SensorDataControllerTests {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("""
                                 {
+                                  "sensorId": "MINE-001",
                                   "temperature": 45.6,
                                   "gasLevel": -1,
                                   "vibration": 2.3,

@@ -29,6 +29,7 @@ curl -i http://localhost:8080/api/sensor-data \
   -H 'Content-Type: application/json' \
   -d '{
     "temperature": 45.6,
+    "sensorId": "MINE-001",
     "gasLevel": 78.9,
     "vibration": 2.3,
     "pressure": 101325,
@@ -36,7 +37,8 @@ curl -i http://localhost:8080/api/sensor-data \
   }'
 ```
 
-All five fields are required. Temperature must be between -80 and 150 °C, gas level and vibration
+All six fields are required. `sensorId` must be non-blank and no longer than 64 characters.
+Temperature must be between -80 and 150 °C, gas level and vibration
 must be zero or greater, pressure must be greater than zero, and `timestamp` must use the ISO local
 date-time format (`yyyy-MM-dd'T'HH:mm:ss`). Invalid or incomplete readings receive HTTP 400.
 Accepted readings receive HTTP 200.

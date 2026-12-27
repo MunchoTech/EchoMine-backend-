@@ -3,12 +3,18 @@ import java.time.LocalDateTime;
 import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 /**
  * This class represents a single sensor data reading.
  * It will be sent from the microcontrollers to the backend as JSON.
  */
 public class SensorData {
+
+    @NotBlank(message = "sensorId is required")
+    @Size(max = 64, message = "sensorId must be at most 64 characters")
+    private String sensorId;
 
     // 🔸 Temperature in Celsius
     @NotNull
@@ -45,6 +51,14 @@ public class SensorData {
         this.vibration = vibration;
         this.pressure = pressure;
         this.timestamp = timestamp;
+    }
+
+    public String getSensorId() {
+        return sensorId;
+    }
+
+    public void setSensorId(String sensorId) {
+        this.sensorId = sensorId;
     }
 
     // ✅ Getters and setters for all fields
