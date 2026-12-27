@@ -38,6 +38,10 @@ body {
 button, input { font: inherit; }
 button, a, input { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-decoration: none; }
+button:focus-visible, a:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
 
 .app-shell { min-height: 100vh; }
 
@@ -190,4 +194,13 @@ tbody tr:hover { background: #1a2528; }
     .metric-value { font-size: 24px; }
     .metric-value-date { font-size: 18px; }
     .page-footer { gap: 8px; font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
 }
