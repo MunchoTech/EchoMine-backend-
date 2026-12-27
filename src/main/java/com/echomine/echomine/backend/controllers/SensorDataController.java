@@ -1,6 +1,8 @@
 package com.echomine.echomine.backend.controllers;
 import com.echomine.echomine.backend.models.SensorData;
 import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -9,6 +11,8 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/sensor-data") // All endpoints will be under this URL
 public class SensorDataController {
 
+    private static final Logger logger = LoggerFactory.getLogger(SensorDataController.class);
+
     /**
      * This endpoint receives sensor data from the frontend or simulator.
      * It expects a JSON object matching the SensorData class.
@@ -16,14 +20,10 @@ public class SensorDataController {
      */
     @PostMapping
     public ResponseEntity<String> receiveSensorData(@Valid @RequestBody SensorData data) {
-        // Log the received data to the console
-        System.out.println("Received Sensor Data:");
-        System.out.println("Sensor ID: " + data.getSensorId());
-        System.out.println("Temperature: " + data.getTemperature());
-        System.out.println("Gas Level: " + data.getGasLevel());
-        System.out.println("Vibration: " + data.getVibration());
-        System.out.println("Pressure: " + data.getPressure());
-        System.out.println("Timestamp: " + data.getTimestamp());
+        logger.info(
+                "Received sensor reading from {}: temperature={} °C, gasLevel={} ppm, vibration={}, pressure={} Pa, timestamp={}",
+                data.getSensorId(), data.getTemperature(), data.getGasLevel(), data.getVibration(),
+                data.getPressure(), data.getTimestamp());
 
         // Return success response
         return new ResponseEntity<>("Sensor data received successfully", HttpStatus.OK);
