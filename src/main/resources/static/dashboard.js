@@ -4,6 +4,9 @@ const sensorCount = document.querySelector('#sensor-count');
 const readingCount = document.querySelector('#reading-count');
 const latestReading = document.querySelector('#latest-reading');
 const refreshButton = document.querySelector('#refresh-button');
+const readingRows = document.querySelector('#reading-rows');
+const tableState = document.querySelector('#table-state');
+const resultsCount = document.querySelector('#results-count');
 
 const dateTimeFormat = new Intl.DateTimeFormat(undefined, {
     dateStyle: 'medium',
@@ -52,5 +55,47 @@ async function refreshSummary() {
     }
 }
 
+function addCell(row, text, className = '') {
+    const cell = document.createElement('td');
+    cell.textContent = text;
+    if (className) cell.className = className;
+    row.append(cell);
+}
+
+function renderReadings(readings) {
+    readingRows.replaceChildren();
+    resultsCount.textContent = `${readings.length} ${readings.length === 1 ? 'reading' : 'readings'}`;
+    if (readings.length === 0) {
+        tableState.textContent = 'No sensor readings have arrived yet.';
+        tableState.hidden = false;
+        return;
+    }
+
+    tableState.hidden = true;
+    readings.forEach((reading) => {
+        const row = document.createElement('tr');
+        addCell(row, reading.sensorId || 'Unknown sensor', 'sensor-id');
+        addCell(row, `${Number(reading.temperature).toFixed(1)} °C`);
+        addCell(row, `${Number(reading.gasLevel).toFixed(1)} ppm`);
+        addCell(row, Number(reading.vibration).toFixed(2));
+        addCell(row, `${Number(reading.pressure).toLocaleString()} Pa`);
+        addCell(row, formatDate(reading.timestamp), 'reading-time');
+        readingRows.append(row);
+    });
+}
+
+async function refreshReadings() {
+    try {
+        renderReadings(await getJson('/api/sensor-data?limit=50'));
+    } catch (error) {
+        readingRows.replaceChildren();
+        resultsCount.textContent = 'Feed unavailable';
+        tableState.textContent = 'Could not load readings. Check the API connection and try again.';
+        tableState.hidden = false;
+        console.error('Could not refresh sensor readings:', error);
+    }
+}
+
 refreshButton.addEventListener('click', refreshSummary);
 refreshSummary();
+refreshReadings();

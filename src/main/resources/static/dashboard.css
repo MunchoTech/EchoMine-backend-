@@ -126,6 +126,8 @@ table { width: 100%; border-collapse: collapse; text-align: left; }
 th { height: 43px; padding: 0 15px; border-bottom: 1px solid var(--line-soft); color: var(--ink-dim); font-size: 9px; font-weight: 700; letter-spacing: .8px; white-space: nowrap; }
 th:first-child, td:first-child { padding-left: 20px; }
 td { height: 54px; padding: 0 15px; border-bottom: 1px solid #202b2e; color: var(--ink-muted); font-size: 11px; white-space: nowrap; }
+td.sensor-id { color: var(--ink); font-weight: 600; }
+td.reading-time { color: var(--ink-dim); }
 tbody tr:last-child td { border-bottom: 0; }
 tbody tr:hover { background: #1a2528; }
 .table-state { display: grid; min-height: 195px; place-items: center; padding: 24px; color: var(--ink-dim); font-size: 12px; text-align: center; }
