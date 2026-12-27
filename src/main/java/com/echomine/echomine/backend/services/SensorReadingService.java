@@ -2,6 +2,7 @@ package com.echomine.echomine.backend.services;
 
 import com.echomine.echomine.backend.models.SensorData;
 import com.echomine.echomine.backend.models.SensorReadingEntity;
+import com.echomine.echomine.backend.models.SensorDashboardSummary;
 import com.echomine.echomine.backend.repositories.SensorReadingRepository;
 import java.time.Clock;
 import java.time.Instant;
@@ -46,5 +47,14 @@ public class SensorReadingService {
             throw new IllegalArgumentException("limit must be between 1 and " + MAX_PAGE_SIZE);
         }
         return repository.findAllByOrderByTimestampDescIdDesc(PageRequest.of(0, limit));
+    }
+
+    public SensorDashboardSummary summary() {
+        return new SensorDashboardSummary(
+                repository.count(),
+                repository.countDistinctSensors(),
+                repository.findFirstByOrderByTimestampDescIdDesc()
+                        .map(SensorReadingEntity::getTimestamp)
+                        .orElse(null));
     }
 }
